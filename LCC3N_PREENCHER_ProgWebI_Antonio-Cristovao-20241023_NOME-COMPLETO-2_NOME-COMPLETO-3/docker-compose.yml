@@ -1,0 +1,59 @@
+# =============================================================
+# Portal DTEC / IMETRO — stack completo em Docker
+#   web : Apache + PHP 8.3  (porta publicada: WEB_PORT, por defeito 8080)
+#   db  : MySQL 8.0         (SEM porta publicada; só acessível na rede interna)
+#
+# AVISO: os valores por defeito abaixo são apenas para desenvolvimento/demonstração.
+# Para outro ambiente copie .env.example para .env e altere as palavras-passe.
+# =============================================================
+name: portal-dtec
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-portal_dtec}
+      MYSQL_USER: ${DB_USER:-portal}
+      MYSQL_PASSWORD: ${DB_PASS:-portal_dev_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_dev_pass}
+    volumes:
+      - db_data:/var/lib/mysql
+      # Executado apenas na 1.ª criação do volume (cria tabelas + dados de exemplo)
+      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+    healthcheck:
+      # Só fica "healthy" quando o servidor definitivo (após os scripts de init) aceita ligações TCP
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks:
+      - portal_net
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy   # a aplicação só arranca depois de a BD estar pronta
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db                    # nome do serviço = nome DNS na rede Docker
+      DB_NAME: ${DB_NAME:-portal_dtec}
+      DB_USER: ${DB_USER:-portal}
+      DB_PASS: ${DB_PASS:-portal_dev_pass}
+    volumes:
+      - uploads_data:/var/www/html/imagens/uploads
+    networks:
+      - portal_net
+
+networks:
+  portal_net:
+    driver: bridge
+
+volumes:
+  db_data:
+  uploads_data:

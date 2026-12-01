@@ -1,0 +1,308 @@
+/* =============================================================
+   components.css — botões, cartões, tabelas, formulários, alertas
+   ============================================================= */
+.lead {
+  font-size: 1.15rem;
+  color: var(--cor-texto-suave);
+}
+
+.meta {
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0.5rem;
+}
+
+.lista-limpa,
+.lista-simples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-simples li {
+  margin-bottom: 0.4rem;
+}
+
+/* ----- Botões ----- */
+.botao {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao:hover {
+  color: #ffffff;
+  background: var(--cor-primaria-escura);
+  border-color: var(--cor-primaria-escura);
+}
+
+.botao--secundario {
+  color: var(--cor-primaria);
+  background: #ffffff;
+}
+
+.hero .botao {
+  background: #ffffff;
+  color: var(--cor-primaria-escura);
+  border-color: #ffffff;
+}
+
+.hero .botao--secundario {
+  background: transparent;
+  color: #ffffff;
+}
+
+.botao--pequeno {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.botao--perigo {
+  background: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.botao--perigo:hover {
+  background: #7a0000;
+  border-color: #7a0000;
+}
+
+.botao[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ----- Cartões ----- */
+.cartao {
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.1rem;
+}
+
+.cartao h3 {
+  margin-top: 0;
+}
+
+.cartao__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+  border-radius: var(--raio);
+}
+
+.cartao--ligacao {
+  padding: 0;
+}
+
+.cartao--ligacao a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem;
+  height: 100%;
+  text-decoration: none;
+  color: var(--cor-texto);
+}
+
+.cartao--ligacao a strong {
+  color: var(--cor-primaria);
+  font-size: 1.15rem;
+}
+
+.cartao--ligacao a:hover {
+  background: var(--cor-fundo-claro);
+}
+
+.cartao--evento {
+  border-left: 6px solid var(--cor-destaque);
+}
+
+.imagem-destaque {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: var(--raio);
+}
+
+/* ----- Migalhas de pão ----- */
+.migalhas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.migalhas li + li::before {
+  content: "›";
+  margin-right: 0.4rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ----- Tabelas semânticas ----- */
+.tabela-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.tabela caption {
+  padding: 0.5rem 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--cor-primaria-escura);
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--cor-borda);
+}
+
+.tabela thead th {
+  background: var(--cor-primaria-escura);
+  color: #ffffff;
+}
+
+.tabela tbody th {
+  background: var(--cor-fundo-claro);
+  font-weight: 600;
+}
+
+.tabela tbody tr:nth-child(even) td {
+  background: #f8f9fc;
+}
+
+/* ----- Formulários ----- */
+.formulario {
+  max-width: 40rem;
+}
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"],
+.campo input[type="date"],
+.campo input[type="password"],
+.campo input[type="number"],
+.campo input[type="time"],
+.campo input[type="datetime-local"],
+.campo input[type="file"],
+.campo select,
+.campo textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background: #ffffff;
+  border: 2px solid #6b7587;
+  border-radius: var(--raio);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input.invalido,
+.campo select.invalido,
+.campo textarea.invalido,
+.campo [aria-invalid="true"] {
+  border-color: var(--cor-erro);
+  background: var(--cor-erro-fundo);
+}
+
+.campo--check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: start;
+}
+
+.campo--check input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.2rem;
+}
+
+.campo--check label {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.campo--check .erro-campo {
+  grid-column: 1 / -1;
+}
+
+.ajuda {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.erro-campo {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.erro-campo:empty {
+  display: none;
+}
+
+/* ----- Alertas ----- */
+.alerta {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 6px solid;
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+
+.alerta[hidden] {
+  display: none;
+}
+
+.alerta--erro {
+  color: var(--cor-erro);
+  background: var(--cor-erro-fundo);
+  border-color: var(--cor-erro);
+}
+
+.alerta--sucesso {
+  color: var(--cor-sucesso);
+  background: var(--cor-sucesso-fundo);
+  border-color: var(--cor-sucesso);
+}

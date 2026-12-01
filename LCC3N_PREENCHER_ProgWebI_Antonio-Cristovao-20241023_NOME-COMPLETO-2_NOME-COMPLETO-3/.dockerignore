@@ -1,0 +1,7 @@
+.git
+.env
+docs
+scripts
+*.zip
+app/imagens/uploads/*
+!app/imagens/uploads/.gitkeep

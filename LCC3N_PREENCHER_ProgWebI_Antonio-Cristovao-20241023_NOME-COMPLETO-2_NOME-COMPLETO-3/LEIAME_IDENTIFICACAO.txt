@@ -1,0 +1,8 @@
+Instituto Superior Politécnico Metropolitano de Angola (IMETRO) — DTEC
+Disciplina: Programação Web I (2026/2027) — Projeto final
+Turma: LCC3N
+Período: PREENCHER
+Estudantes:
+  - Antonio Cristovao 20241023
+  - NOME COMPLETO 2
+  - NOME COMPLETO 3

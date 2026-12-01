@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-label="Ecrã com código e símbolos de redes">
+  <rect x="40" y="30" width="400" height="230" rx="14" fill="#ffffff"/>
+  <rect x="40" y="30" width="400" height="34" rx="14" fill="#dbe5f7"/>
+  <circle cx="66" cy="47" r="6" fill="#b45309"/><circle cx="88" cy="47" r="6" fill="#0b3d91"/><circle cx="110" cy="47" r="6" fill="#082a66"/>
+  <g stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M70 95h120" stroke="#0b3d91"/><path d="M90 125h170" stroke="#b45309"/>
+    <path d="M90 155h110" stroke="#082a66"/><path d="M70 185h150" stroke="#0b3d91"/>
+    <path d="M90 215h90" stroke="#b45309"/>
+  </g>
+  <g fill="#082a66"><circle cx="350" cy="120" r="14"/><circle cx="410" cy="190" r="14"/><circle cx="320" cy="210" r="14"/></g>
+  <path d="M350 120L410 190M350 120L320 210M410 190L320 210" stroke="#0b3d91" stroke-width="4" fill="none"/>
+  <rect x="190" y="268" width="100" height="12" rx="6" fill="#dbe5f7"/>
+  <rect x="150" y="280" width="180" height="10" rx="5" fill="#ffffff"/>
+</svg>

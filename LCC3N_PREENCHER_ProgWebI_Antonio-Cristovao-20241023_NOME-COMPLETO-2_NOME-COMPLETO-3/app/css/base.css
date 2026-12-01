@@ -1,0 +1,130 @@
+/* =============================================================
+   base.css — variáveis, reset, tipografia e foco (mobile-first)
+   Contrastes verificados (WCAG AA): texto #1b1f27 sobre #ffffff = 16:1;
+   azul #0b3d91 sobre branco = 10,5:1; branco sobre #0b3d91 = 10,5:1.
+   ============================================================= */
+:root {
+  --cor-primaria: #0b3d91;
+  --cor-primaria-escura: #082a66;
+  --cor-destaque: #b45309;
+  --cor-texto: #1b1f27;
+  --cor-texto-suave: #4a5260;
+  --cor-fundo: #ffffff;
+  --cor-fundo-claro: #f1f4f9;
+  --cor-borda: #c9d1de;
+  --cor-erro: #a40000;
+  --cor-erro-fundo: #fdecec;
+  --cor-sucesso: #0f5132;
+  --cor-sucesso-fundo: #e3f4ea;
+  --cor-foco: #ffbf00;
+  --raio: 0.5rem;
+  --espaco: 1rem;
+  --largura-max: 72rem;
+  --fonte: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  color: var(--cor-primaria-escura);
+  margin: 0 0 0.75rem;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.4rem; margin-top: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+p,
+ul,
+ol,
+address {
+  margin: 0 0 1rem;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--cor-primaria-escura);
+  text-decoration-thickness: 2px;
+}
+
+/* Foco claramente visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--cor-primaria-escura);
+}
+
+/* Texto só para leitores de ecrã */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ligação "saltar para o conteúdo" */
+.salto {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--cor-primaria-escura);
+  color: #ffffff;
+  border-radius: var(--raio);
+}
+
+.salto:focus {
+  top: 0.5rem;
+}
+
+@media (min-width: 48em) {
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
